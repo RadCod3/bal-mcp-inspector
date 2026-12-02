@@ -2,8 +2,9 @@
 
 /*
   Palette: graphite ink on fog. Colour carries meaning rather than decoration —
-  signal orange marks outbound requests and the current selection, harbour blue marks
-  inbound responses and latency, violet marks authorization.
+  Choreo blue (Cobalt on light, Azure on dark) marks outbound requests and the current
+  selection, navy marks inbound responses and latency, violet marks authorization and
+  amber marks warnings.
 */
 :root {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,12 +30,14 @@
   --ink: #23262d;
   --ink-2: #4c525d;
   --ink-3: #7c838f;
-  --signal: #e5600f;
-  --signal-text: #b54708;
-  --signal-soft: rgba(229, 96, 15, .09);
-  --signal-line: rgba(229, 96, 15, .45);
-  --harbor: #2358a6;
-  --harbor-soft: rgba(35, 88, 166, .09);
+  --signal: #1f4fff;
+  --signal-text: #1f4fff;
+  --signal-soft: rgba(31, 79, 255, .08);
+  --signal-line: rgba(31, 79, 255, .45);
+  --navy: #0b1633;
+  --navy-soft: rgba(11, 22, 51, .08);
+  --warn: #8a5a00;
+  --warn-soft: rgba(245, 179, 0, .14);
   --violet: #6b4bc0;
   --violet-soft: rgba(107, 75, 192, .09);
   --ok: #1c7a45;
@@ -47,8 +50,8 @@
   --primary-fg: #ffffff;
   --tok-key: #6b4bc0;
   --tok-string: #1c7a45;
-  --tok-number: #b54708;
-  --tok-literal: #2358a6;
+  --tok-number: #8a5a00;
+  --tok-literal: #1f4fff;
   --shadow: 0 10px 30px rgba(35, 38, 45, .14);
   color-scheme: light;
 }
@@ -63,12 +66,14 @@
   --ink: #e6e8eb;
   --ink-2: #a8aeb8;
   --ink-3: #757c87;
-  --signal: #ff8a3d;
-  --signal-text: #ff9b57;
-  --signal-soft: rgba(255, 138, 61, .11);
-  --signal-line: rgba(255, 138, 61, .5);
-  --harbor: #7eb1ff;
-  --harbor-soft: rgba(126, 177, 255, .12);
+  --signal: #3d8bff;
+  --signal-text: #3d8bff;
+  --signal-soft: rgba(61, 139, 255, .12);
+  --signal-line: rgba(61, 139, 255, .5);
+  --navy: #aeb6c6;
+  --navy-soft: rgba(174, 182, 198, .12);
+  --warn: #fcd34d;
+  --warn-soft: rgba(252, 211, 77, .12);
   --violet: #b59cff;
   --violet-soft: rgba(181, 156, 255, .12);
   --ok: #5ccf8e;
@@ -81,8 +86,8 @@
   --primary-fg: #15171b;
   --tok-key: #c3adff;
   --tok-string: #7fd6a4;
-  --tok-number: #ffab70;
-  --tok-literal: #7eb1ff;
+  --tok-number: #fcd34d;
+  --tok-literal: #3d8bff;
   --shadow: 0 14px 40px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
@@ -493,13 +498,13 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .method-badge { color: var(--ink-2); font: 600 var(--text-xs) var(--font-mono); letter-spacing: .02em; }
 .method-post { color: var(--signal-text); }
-.method-get { color: var(--harbor); }
+.method-get { color: var(--navy); }
 .method-delete { color: var(--bad); }
 .method-put, .method-patch { color: var(--violet); }
 
 .status-badge { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-sm) var(--font-mono); }
 .status-badge.success { color: var(--ok); }
-.status-badge.info { color: var(--harbor); }
+.status-badge.info { color: var(--navy); }
 .status-badge.warning { color: var(--violet); }
 .status-badge.danger { color: var(--bad); }
 .status-badge.pending { color: var(--ink-3); }
@@ -508,7 +513,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .col-duration { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .latency-value { font: var(--text-xs)/1 var(--font-mono); color: var(--ink); }
 .latency-track { position: relative; width: 100%; height: 3px; border-radius: 2px; background: var(--paper-3); overflow: hidden; }
-.latency-track > span { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--harbor); }
+.latency-track > span { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--navy); }
 .latency-track.pending > span { width: 40% !important; background: var(--signal); animation: waiting 1.1s ease-in-out infinite alternate; }
 .request-row:has(.latency-track.pending) .latency-value { color: var(--ink-3); }
 
@@ -574,7 +579,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .detail-section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .detail-section-title h4 { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-base); font-weight: 600; }
 .detail-section.out h4 svg { color: var(--signal); }
-.detail-section.in h4 svg { color: var(--harbor); }
+.detail-section.in h4 svg { color: var(--navy); }
 .detail-section-title span { color: var(--ink-3); font-size: var(--text-xs); }
 /* Added by the playground, not recorded traffic */
 .detail-section.decoded, .detail-section + .detail-section.decoded {
@@ -681,7 +686,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .field input:focus, .field select:focus, .input-with-icon:focus-within, .json-editor:focus { border-color: var(--signal-line); box-shadow: 0 0 0 3px var(--signal-soft); }
 .input-with-icon { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--ink-3); }
 .input-with-icon input { height: 100%; flex: 1; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none !important; font-family: var(--font-mono); font-size: var(--text-sm); }
-.input-with-icon a { flex: none; display: grid; place-items: center; color: var(--harbor); }
+.input-with-icon a { flex: none; display: grid; place-items: center; color: var(--navy); }
 .input-with-icon.locked { background: var(--paper-2); border-color: var(--line); }
 .input-with-icon.locked input { background: transparent; }
 
@@ -707,7 +712,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .form-notice { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-left: 3px solid currentColor; border-radius: var(--radius-xs); font-size: var(--text-sm); line-height: 1.45; }
 .form-notice > svg { flex: none; margin-top: 2px; }
 .form-notice.error { color: var(--bad); background: var(--bad-soft); }
-.form-notice.warning { color: var(--signal-text); background: var(--signal-soft); }
+.form-notice.warning { color: var(--warn); background: var(--warn-soft); }
 .auth-options .auth-term { margin-top: 6px; font-family: var(--font-mono); font-size: 11px; }
 
 .field-hint { display: block; margin-top: 6px; color: var(--ink-3); font-size: var(--text-xs); line-height: 1.45; }
@@ -781,7 +786,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .tool-copy small { margin-top: 2px; color: var(--ink-2); font-size: var(--text-xs); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .tool-error span, .tool-error small { max-width: 260px; overflow-wrap: anywhere; }
 .tool-error strong { color: var(--bad); }
-.tool-error small { color: var(--signal-text); font-size: var(--text-xs); }
+.tool-error small { color: var(--warn); font-size: var(--text-xs); }
 .tool-error .secondary-button { margin-top: 8px; }
 
 .tool-workbench { min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 28px; overflow: auto; }
