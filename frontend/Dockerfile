@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build
 
 # Serve the bundle and proxy API calls to the backend
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 # Base URL of the playground backend, e.g. http://backend:8080 or https://inspector-api.example.com
 ENV BACKEND_URL=http://localhost:8080
 # Render the config into /tmp so the container works with a read-only root filesystem
