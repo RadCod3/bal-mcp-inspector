@@ -910,7 +910,7 @@ export default function App() {
       <main className="workspace">
         <aside className="sidebar">
           <div className="brand">
-            <strong>WSO2 MCP Playground</strong>
+            <strong>Choreo MCP Playground</strong>
             <span>for the Ballerina MCP client</span>
           </div>
 
