@@ -951,7 +951,7 @@ export default function App() {
           </div>
 
           <div className="sidebar-foot">
-            <p>Connections are kept in backend memory and cleared when it restarts.</p>
+            <p>Connections are kept in the backend and cleared when you disconnect.</p>
             <div className="sidebar-foot-row">
               <span className="session-id" title={`Browser session ${sessionId}`}>Session <code>{shortId(sessionId)}</code></span>
               <button
@@ -964,6 +964,7 @@ export default function App() {
                 {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
               </button>
             </div>
+            <a className="powered-by" href="https://ballerina.io" target="_blank" rel="noreferrer">Powered by Ballerina</a>
           </div>
         </aside>
 
@@ -1181,7 +1182,7 @@ function ConnectionPanel({
         ) : (
           <>
             <h1>Connect to an MCP server</h1>
-            <p>Configure the Ballerina MCP client, then watch every HTTP request it makes and call the server's tools.</p>
+            <p>Connect to an MCP server, then watch every HTTP request and call its tools.</p>
           </>
         )}
       </div>
