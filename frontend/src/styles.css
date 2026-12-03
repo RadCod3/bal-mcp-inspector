@@ -210,6 +210,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .sidebar-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .session-id { color: var(--ink-3); font-size: var(--text-xs); }
 .session-id code { color: var(--ink-2); }
+.powered-by { color: var(--ink-3); font-size: var(--text-xs); text-decoration: none; }
+.powered-by:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- Work area ---------- */
 
@@ -840,7 +842,7 @@ kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid 
   .connection-list { flex-direction: row; overflow-x: auto; }
   .connection-item { width: auto; min-width: 170px; }
   .sidebar-foot { grid-row: 1; grid-column: 2; margin: 0; padding: 0; border: 0; }
-  .sidebar-foot p, .session-id { display: none; }
+  .sidebar-foot p, .session-id, .powered-by { display: none; }
   .content { overflow: visible; border-left: 0; border-top: 1px solid var(--line); }
   .connection-view { height: calc(100vh - 24px); }
   .tools-layout { grid-template-columns: minmax(0, 1fr); }
