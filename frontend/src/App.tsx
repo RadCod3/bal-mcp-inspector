@@ -22,6 +22,7 @@ import { FormEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo,
 import { api } from "./api";
 import { CodeBlock, CopyButton } from "./components/CodeBlock";
 import { RequestLog } from "./components/RequestLog";
+import { ChoreoLabsMark } from "./components/ChoreoLabsMark";
 import type { ExportContext } from "./exportLog";
 import { CIMD_FETCHED_EVENT, hostOf, TOKEN_DECODED_EVENT } from "./requests";
 import { routePath, useRoute, type View } from "./router";
@@ -910,6 +911,7 @@ export default function App() {
       <main className="workspace">
         <aside className="sidebar">
           <div className="brand">
+            <ChoreoLabsMark size={26} />
             <strong>Choreo MCP Playground</strong>
           </div>
 
